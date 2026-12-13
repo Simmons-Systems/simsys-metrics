@@ -42,7 +42,7 @@ WORKFLOW = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "go-c
 
 # The matched pair currently in the workflow. Changing either pin means
 # changing this table in the same commit -- that is the whole point.
-EXPECTED_GO_TOOLCHAIN = "1.26.x"
+EXPECTED_GO_TOOLCHAIN = "1.26.12"
 EXPECTED_STATICCHECK = "2026.2"
 
 # (minimum buildable Go minor, maximum supported Go minor) per staticcheck

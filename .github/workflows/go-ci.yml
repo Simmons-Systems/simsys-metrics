@@ -26,7 +26,7 @@ jobs:
       # pinned by github.com/prometheus/procfs v0.20+). Test on the floor +
       # the latest minor, per the same policy.
       matrix:
-        go-version: ["1.26.x", "1.27.x"]
+        go-version: ["1.26.12", "1.27.x"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -52,7 +52,7 @@ jobs:
         run: go tool cover -func=coverage.out | tail -20
 
       - name: Fuzz smoke (5s per target, latest Go lane only)
-        if: matrix.go-version == '1.26.x'
+        if: matrix.go-version == '1.26.12'
         working-directory: go
         run: |
           for target in FuzzStatusBucket FuzzNormalizeMethod FuzzSafeLabel FuzzIPToSubnet24; do
@@ -98,7 +98,7 @@ jobs:
           # time rewriting a deliberate pin and leaving the comment describing
           # the opposite of the config; renovate.json now carries a packageRules
           # entry disabling `go` updates for this file to prevent a third.
-          go-version: "1.26.x"
+          go-version: "1.26.12"
           cache-dependency-path: go/go.sum
 
       - name: staticcheck
